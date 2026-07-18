@@ -168,20 +168,6 @@ No code changes. To use a domain-specific embedding model, change `EMBED_MODEL_N
 Changing `words_per_chunk` to 40 and then 300, and watching the distances shift, is the
 fastest way to build intuition for the precision/context trade-off.
 
-## Roadmap
-
-The natural extensions, each a self-contained addition on top of this spine:
-
-- [ ] **Faithfulness evaluator** — a second model scoring each answer against the retrieved chunks
-- [ ] **Confidence gate** — accept, retry, or escalate based on that score
-- [ ] **Distance thresholding** — refuse before calling the LLM when retrieval is weak
-- [ ] **Multimodal input** — enrich the query with an image before retrieval
-- [ ] **Evaluation harness** — RAGAS metrics over a labelled question set
-
-Retrieval distance measures whether the *retrieved chunks* look relevant. It cannot
-measure whether the *generated answer* is faithful to them. Closing that gap is what
-the evaluator and gate are for.
-
 ## Tech stack
 
 | Component | Choice |
