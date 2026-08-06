@@ -1,5 +1,4 @@
-
-from pipeline.embed import build_index
+from pipeline.store import build_index
 
 if __name__ == "__main__":
     print("Building the vector index from data/raw/ ...")

@@ -2,7 +2,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from .embed import get_collection, get_model
+from .embed import embed_texts
+from .store import get_collection
 
 
 @dataclass
@@ -13,9 +14,8 @@ class RetrievedChunk:
 
 
 def retrieve(query: str, k: int = 4) -> list[RetrievedChunk]:
-    """Return the top-k chunks most relevant to `query`, closest first."""
-    model = get_model()
-    query_vec = model.encode([query]).tolist()
+    # Return the top-k chunks most relevant to `query`, closest first.
+    query_vec = embed_texts([query])
 
     collection = get_collection()
     results = collection.query(query_embeddings=query_vec, n_results=k)

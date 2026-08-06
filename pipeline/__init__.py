@@ -1,1 +1,1 @@
-"""The four-stage RAG pipeline: ingest -> embed -> retrieve -> generate."""
+"""The RAG pipeline: ingest -> embed -> store -> retrieve -> generate."""

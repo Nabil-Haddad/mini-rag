@@ -96,7 +96,8 @@ a 5,000-chunk corpus, for zero new information.
 | Module | Stage | Responsibility |
 |--------|-------|----------------|
 | `pipeline/ingest.py`   | Ingest   | Load `.md` files, split into overlapping word windows |
-| `pipeline/embed.py`    | Embed    | Encode chunks to vectors, persist to ChromaDB |
+| `pipeline/embed.py`    | Embed    | Load the embedding model, encode text to vectors |
+| `pipeline/store.py`    | Store    | Persist embedded chunks to ChromaDB, expose the collection |
 | `pipeline/retrieve.py` | Retrieve | Encode the question, return nearest chunks with distances |
 | `pipeline/generate.py` | Generate | Prompt GPT-4o to answer from retrieved context only |
 | `build_index.py`       | Setup    | Runs ingest → embed → store (once) |

@@ -15,7 +15,7 @@ def ask(question: str, k: int = 4, show_sources: bool = True) -> str:
     chunks = retrieve(question, k=k)
 
     if show_sources:
-        print("\n--- Retrieved passages (closest first) ---")
+        print("\nRetrieved passages (closest first): ")
         for c in chunks:
             print(f"[{c.source}] distance={c.distance:.3f}")
 
